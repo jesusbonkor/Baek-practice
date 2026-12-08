@@ -9,7 +9,7 @@
 |---|---|
 | Supabase 키 접두어 | `baek:` (`baek:c:A:stu:0:name`, `baek:c:A:sched`, `baek:teacher:pin` …) |
 | Storage 경로 | `demo-videos/baek/{반}/{timestamp}.{ext}`, `demo-videos/baek/{반}/files/…` |
-| 선생님 기본 PIN | `0389` (백승국 님 연락처 뒷자리) |
+| 선생님 기본 PIN | 앱 코드에 설정 (문서에는 적지 않음) |
 | localStorage | `baek_guitar_*`, sessionStorage `baek:me` |
 | 첫 화면 | 제목 `악기 연습 수첩`, 부제 `백승국 선생님 반 · 악기 강습` / 앱 머리글 `백승국 선생님 반 · 주간 점검` |
 | manifest | `start_url`·`scope` `/Baek-practice/` |
@@ -22,7 +22,7 @@
 ## 검수 (모두 목 Supabase — 운영 DB 무변경)
     LD_LIBRARY_PATH=/workspace/.chromium-libs/root/usr/lib/x86_64-linux-gnu python3 test-baek.py    # 32/32
 - 첫 화면 제목·부제(백승국 선생님 반)·반 칩 인원(A반 2명) / 360px 가로 넘침 0
-- PIN 2561 거부, PIN 0389 로 선생님 입장
+- 다른 PIN 거부, 실제 기본 PIN 으로 선생님 입장
 - 학생 등록 → `baek:c:A:stu:2:name`·`:phone`, 기존 학생 이름 보존
 - 오늘 연습 도장 3번 → `baek:c:A:cnt:2:2026-12-09=3`, `baek:c:A:tick:2:2026-12-09=1`
 - 질문 `baek:c:A:stu:2:q` / 답변 `baek:c:A:stu:2:a` / 평가 도장 `baek:c:A:eval:2:2026-12-07:badge`
@@ -42,7 +42,7 @@
 로컬 HTTP 서버로 `http://127.0.0.1:8933/Baek-practice/` 처럼 하위 경로에 올려 확인 — **8/8**
 - 첫 화면 로드, `link[rel=manifest]` → `/Baek-practice/manifest.json`
 - manifest `start_url`·`scope` `/Baek-practice/`, 아이콘 3종 200
-- PIN 0389 선생님 입장, 360px 가로 넘침 0, 4xx/5xx 0, JS 오류 0
+- 기본 PIN 선생님 입장, 360px 가로 넘침 0, 4xx/5xx 0, JS 오류 0
 - 스크린샷 `shots/baek-localpath-360.png`
 
 ## 배포 완료 (2026-12-09 02:35 KST)
@@ -52,7 +52,7 @@
   (Pages API 도 `Resource not accessible by integration` 403 이라 웹에서 켰다. `Enforce HTTPS` 자동 체크)
 - 배포 확인: `/`, `/index.html`, `/manifest.json`(application/json), `/icon-192.png`, `/icon-512.png`, `/apple-touch-icon.png`, `/.nojekyll` 모두 **HTTP 200**
 - index.html **241,852 B**, 로컬 md5 `b1931055334a5508fe59aad50095ac05` = 배포판 md5 (curl 3회 일치)
-- 배포판 읽기 전용 스모크 **13/13** (`smoke-live-readonly.py`, GET 외 전부 차단): 첫 화면·부제·manifest·360px·PIN 0389 선생님 입장·반 칩 A/B/C(0명)·빈 수첩(`미등록 빈 자리 20개`)·시범 연주 기본 영상 없음 안내·JS 오류 0·**kv_store 쓰기 요청 0건**(읽기 3건)
+- 배포판 읽기 전용 스모크 **13/13** (`smoke-live-readonly.py`, GET 외 전부 차단): 첫 화면·부제·manifest·360px·기본 PIN 선생님 입장·반 칩 A/B/C(0명)·빈 수첩(`미등록 빈 자리 20개`)·시범 연주 기본 영상 없음 안내·JS 오류 0·**kv_store 쓰기 요청 0건**(읽기 3건)
 - Supabase 확인: `baek:*` 행 0개(아직 아무 자료 없음), 목사님 수첩 `c:*` 31키 그대로 — 이 작업으로 만든 키·파일 없음
 - 스크린샷(배포판 360×800): `shots/baek-live-01-landing-360.png`, `shots/baek-live-02-teacher-360.png`
 
