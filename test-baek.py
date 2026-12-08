@@ -18,6 +18,7 @@ import json, os, re, sys, time, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from playwright.sync_api import sync_playwright
 from mock_supabase import MockKV
+from entry_pin_util import pass_entry, pass_entry_any
 
 BASE = os.path.dirname(os.path.abspath(__file__))
 URL = 'file://' + os.path.join(BASE, 'index.html')
@@ -90,7 +91,7 @@ with sync_playwright() as pw:
     # ── 3. 학생 등록 ─────────────────────────────────────────────
     pg.click('#changeMe')
     pg.wait_for_timeout(400)
-    pg.click('#lGoReg')
+    pg.click('#lGoReg'); pass_entry_any(pg)
     pg.fill('#lRegName', '이서연')
     pg.fill('#lRegPhone', '01055556666')
     pg.click('#lRegOk')

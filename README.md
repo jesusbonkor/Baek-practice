@@ -14,6 +14,7 @@
 |---|---|
 | `baek:c:A:stu:0:name` | `c:A:stu:0:name` |
 | `baek:c:A:sched` | `c:A:sched` |
+| `baek:c:A:entry:pin` | `c:A:entry:pin` |
 | `baek:teacher:pin` | `teacher:pin` |
 | Storage `demo-videos/baek/A/…` | `demo-videos/A/…` |
 
@@ -35,6 +36,12 @@
 - 반은 A·B·C 세 개, 반마다 20자리. 반별 수업 일정·시범 연주 영상·PDF/사진 자료·학생 질문/답변·
   평가 도장·월말 포도송이까지 그대로 있습니다.
 - 선생님 화면의 학생 카드: `전화 …` → `평가 도장 찍기` → `반 옮기기`·`내보내기`.
+- **반별 입장 번호**: 학생이 `처음 왔어요`·`이미 등록했어요` 로 반(A/B/C)을 열 때 4자리 **반 입장 번호**를 넣습니다.
+  반마다 번호가 따로 있고(`baek:c:{반}:entry:pin`), 저장된 값이 없으면 A 1111 · B 2222 · C 3333 입니다.
+  한 번 맞게 넣은 기기는 그 번호를 기억해 다음부터는 묻지 않고, 선생님이 번호를 바꾸면 그 기기도 새 번호를 다시 넣습니다.
+  선생님 모드에서는 번호를 묻지 않고 A·B·C반을 자유롭게 오가고, 주간 수첩의 반 일정 줄 옆 `🔑 입장 번호` 에서
+  세 반 번호를 한 화면에서 보고 고칩니다(4자리 숫자만).
+  ※ 이 번호는 학생 화면을 가리는 잠금장치이고, 공용 키로 열려 있는 학급 수첩이라 DB 자체를 지키는 암호는 아닙니다.
 
 ## 빌드·배포
     ./assemble.sh     # build/ 조각(head.part·extra.css·body.html·app1~4.js·stamp.js) → index.html
@@ -44,6 +51,7 @@
 
 ## 검수
     LD_LIBRARY_PATH=/workspace/.chromium-libs/root/usr/lib/x86_64-linux-gnu python3 test-baek.py       # 목 Supabase, 32항목
+    LD_LIBRARY_PATH=/workspace/.chromium-libs/root/usr/lib/x86_64-linux-gnu python3 test-entry-pin.py  # 반별 입장 번호, 125항목
     LD_LIBRARY_PATH=/workspace/.chromium-libs/root/usr/lib/x86_64-linux-gnu python3 smoke-live-readonly.py  # 배포판 GET 전용
 
 `mock_supabase.py` 는 브라우저 안에서만 도는 가짜 저장소입니다. 운영 DB는 건드리지 않습니다.
