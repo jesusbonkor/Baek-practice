@@ -64,3 +64,12 @@
 - `shots/baek-02-teacher-360.png` — 선생님 모드, 학생 2명
 - `shots/baek-03-teacher-360.png` — 선생님 모드, 등록·평가·일정 반영 뒤
 - `shots/baek-live-01-landing-360.png` · `shots/baek-live-02-teacher-360.png` — 배포판(읽기 전용 스모크)
+
+## 반별 입장 번호 추가 (2026-12-09 06:4x KST · `9c9daf2`)
+- index.html **253,818 B**, md5 `fa559dcd8dd203f20b44f382d9336966` (로컬 = 배포판, `curl` 일치 · HTTP 200)
+- 학생이 반(A/B/C)을 열 때 4자리 **반 입장 번호**: `baek:c:{반}:entry:pin` (없으면 A·B·C 기본값, 문서에 숫자 없음)
+  - 넣은 번호를 `baek_guitar_entry_{반}` 에 기억 → 다음부터는 묻지 않고, 선생님이 바꾸면 자동 입장도 막혀 새 번호를 다시 묻는다.
+  - 선생님 모드는 번호 없이 A·B·C반 자유 전환. 주간 수첩 반 일정 줄 옆 `🔑 입장 번호` 에서 세 반 번호 확인·변경(`baek:c:{반}:entry:pin`).
+- 검수(모두 목 Supabase): **`test-entry-pin.py` 신설 125/125**(기본값·저장값·거부·기억·반 전환·등록 게이트·선생님 무질문·설정 저장·번호 변경 뒤 자동 입장 차단·`baek:` 접두어·목사님 키 `c:*` 0건·320/360 × 글꼴 125% 잘림 0), `test-baek.py` **32/32**, `test-baek-extra.py` **22/22**.
+- 배포판 **읽기 전용 스모크 19/19**(`smoke-live-readonly.py`, GET 외 차단): 반 입장 번호 창·선생님 설정 창 A·B·C 세 반 번호 표시, 가로 넘침 0, JS 오류 0, **kv_store 쓰기 요청 0건**(읽기 6건).
+- 스크린샷: `shots/baek-entry-pin-360.png`(학생 4자리 창), `shots/baek-teacher-entry-pins-360.png`·`-390.png`, `shots/baek-live-03-entry-pin-360.png`·`baek-live-04-teacher-entry-pins-360.png`(배포판).
