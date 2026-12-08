@@ -65,8 +65,9 @@
 - `shots/baek-03-teacher-360.png` — 선생님 모드, 등록·평가·일정 반영 뒤
 - `shots/baek-live-01-landing-360.png` · `shots/baek-live-02-teacher-360.png` — 배포판(읽기 전용 스모크)
 
-## 반별 입장 번호 추가 (2026-12-09 06:4x KST · `9c9daf2`)
-- index.html **253,818 B**, md5 `fa559dcd8dd203f20b44f382d9336966` (로컬 = 배포판, `curl` 일치 · HTTP 200)
+## 반별 입장 번호 추가 (2026-12-09 07:0x KST · `a77c9fb`)
+- index.html **254,037 B**, md5 `6890a73a746eb00be993e67876d27024` (로컬 = 배포판, `curl` 일치 · HTTP 200)
+  (첫 커밋 `9c9daf2` → 문서·입력칸 보호 수정 뒤 `a77c9fb`)
 - 학생이 반(A/B/C)을 열 때 4자리 **반 입장 번호**: `baek:c:{반}:entry:pin` (없으면 A·B·C 기본값, 문서에 숫자 없음)
   - 넣은 번호를 `baek_guitar_entry_{반}` 에 기억 → 다음부터는 묻지 않고, 선생님이 바꾸면 자동 입장도 막혀 새 번호를 다시 묻는다.
   - 선생님 모드는 번호 없이 A·B·C반 자유 전환. 주간 수첩 반 일정 줄 옆 `🔑 입장 번호` 에서 세 반 번호 확인·변경(`baek:c:{반}:entry:pin`).
