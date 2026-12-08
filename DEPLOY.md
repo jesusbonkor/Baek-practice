@@ -1,6 +1,6 @@
 # 백승국 선생님 전용 「악기 연습 수첩」 — 배포 기록
 
-- **주소(예정)**: https://jesusbonkor.github.io/Baek-practice/
+- **확정 주소: https://jesusbonkor.github.io/Baek-practice/** (대소문자 구분: 소문자는 404)
 - 저장소: https://github.com/jesusbonkor/Baek-practice (PUBLIC) — 브랜치 `main` / 루트, `.nojekyll` 포함
 - 원본: 김주현 목사님의 `work/guitar-practice-web/` · `jesusbonkor/Guitar-practice` (읽기만, 원본 무수정)
 
@@ -45,10 +45,19 @@
 - PIN 0389 선생님 입장, 360px 가로 넘침 0, 4xx/5xx 0, JS 오류 0
 - 스크린샷 `shots/baek-localpath-360.png`
 
-## 배포
+## 배포 완료 (2026-12-09 02:35 KST)
+- 저장소 `jesusbonkor/Baek-practice` (PUBLIC) — 목사님 GitHub 웹에서 생성 (Pickle GitHub 앱에는 저장소 생성 권한 없음: `createRepository` 403)
+- 첫 푸시: `main` ← 커밋 `545f81d` (이후 문서 커밋 추가)
+- GitHub Pages: Settings → Pages → Source `Deploy from a branch`, Branch `main` / `(root)` 저장 → `status: built`
+  (Pages API 도 `Resource not accessible by integration` 403 이라 웹에서 켰다. `Enforce HTTPS` 자동 체크)
+- 배포 확인: `/`, `/index.html`, `/manifest.json`(application/json), `/icon-192.png`, `/icon-512.png`, `/apple-touch-icon.png`, `/.nojekyll` 모두 **HTTP 200**
+- index.html **241,852 B**, 로컬 md5 `b1931055334a5508fe59aad50095ac05` = 배포판 md5 (curl 3회 일치)
+- 배포판 읽기 전용 스모크 **13/13** (`smoke-live-readonly.py`, GET 외 전부 차단): 첫 화면·부제·manifest·360px·PIN 0389 선생님 입장·반 칩 A/B/C(0명)·빈 수첩(`미등록 빈 자리 20개`)·시범 연주 기본 영상 없음 안내·JS 오류 0·**kv_store 쓰기 요청 0건**(읽기 3건)
+- Supabase 확인: `baek:*` 행 0개(아직 아무 자료 없음), 목사님 수첩 `c:*` 31키 그대로 — 이 작업으로 만든 키·파일 없음
+- 스크린샷(배포판 360×800): `shots/baek-live-01-landing-360.png`, `shots/baek-live-02-teacher-360.png`
+
+## 다시 올릴 때
     ./deploy.sh
-(저장소가 생긴 뒤 실행. Pickle 의 GitHub 연결에는 저장소 생성·Pages 켜기 권한이 없어
- 저장소 생성과 Pages 활성화는 목사님이 웹에서 하셔야 한다 — 첫 수첩 때와 같다.)
 
 ## 스크린샷
 - `shots/baek-01-landing-360.png` — 입장 화면(360×800)
