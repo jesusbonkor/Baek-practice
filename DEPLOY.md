@@ -38,6 +38,13 @@
 - 320·360·390px × 라이트/다크 가로 넘침 0, JS 오류 0
 - 목사님 키(`c:*`, `teacher:pin`) 조회 요청 0건 — kv_store·Storage 요청 14건 모두 `baek:` 범위
 
+## 하위 경로(/Baek-practice/) 배포 예행
+로컬 HTTP 서버로 `http://127.0.0.1:8933/Baek-practice/` 처럼 하위 경로에 올려 확인 — **8/8**
+- 첫 화면 로드, `link[rel=manifest]` → `/Baek-practice/manifest.json`
+- manifest `start_url`·`scope` `/Baek-practice/`, 아이콘 3종 200
+- PIN 0389 선생님 입장, 360px 가로 넘침 0, 4xx/5xx 0, JS 오류 0
+- 스크린샷 `shots/baek-localpath-360.png`
+
 ## 배포
     ./deploy.sh
 (저장소가 생긴 뒤 실행. Pickle 의 GitHub 연결에는 저장소 생성·Pages 켜기 권한이 없어
