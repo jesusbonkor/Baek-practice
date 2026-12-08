@@ -1,0 +1,6 @@
+build/shots/
+build/tmp/
+__pycache__/
+build/shots-vertical/
+build/shots-ko/
+build/shots-narrow/

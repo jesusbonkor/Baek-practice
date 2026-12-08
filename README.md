@@ -1,0 +1,53 @@
+# 악기 연습 수첩 — 백승국 선생님 반 (웹판 · GitHub Pages)
+
+김주현 목사님의 「악기 연습 수첩」(`jesusbonkor/Guitar-practice`)을 **백승국 선생님 전용**으로
+하나 더 만든 판입니다. 화면·기능은 같고, **저장되는 자료는 목사님 수첩과 완전히 분리**되어 있습니다.
+
+▶ 주소: **https://jesusbonkor.github.io/Baek-practice/**
+▶ 선생님 로그인 비밀번호(기본): **0389**
+
+## 목사님 수첩과 섞이지 않는 방법 (핵심)
+같은 Supabase 프로젝트(`iprekzbmihikvpabeems`)의 `kv_store` 테이블을 쓰지만,
+**모든 키 앞에 `baek:` 를 붙입니다.**
+
+| 이 수첩 | 목사님 수첩 |
+|---|---|
+| `baek:c:A:stu:0:name` | `c:A:stu:0:name` |
+| `baek:c:A:sched` | `c:A:sched` |
+| `baek:teacher:pin` | `teacher:pin` |
+| Storage `demo-videos/baek/A/…` | `demo-videos/A/…` |
+
+- 코드에서 접두어는 `build/app1.js` 의 `var NS = 'baek:';` 한 곳과 `clsPrefix()`·`schedKey()`·
+  `classPrefixOf()`·`classCounts` 조회에 들어 있습니다.
+- 브라우저 저장소(localStorage)도 같은 github.io 주소를 쓰기 때문에 `baek_guitar_*` 로 따로 저장합니다.
+- 목사님 수첩의 `c:*`·`teacher:pin` 키와 `demo-videos` 최상위 파일은 **읽지도 쓰지도 않습니다.**
+  (선생님 화면의 반별 인원 세기도 `baek:c:*` 만 셉니다.)
+
+## 첫 화면
+- 제목은 그대로 `악기 연습 수첩`, 부제에 `백승국 선생님 반 · 악기 강습`, 앱 안 머리글에도
+  `백승국 선생님 반 · 주간 점검` 이 보입니다.
+- 시범 연주 기본 영상(목사님 수첩의 `demo.m4a`)은 넣지 않았습니다. 선생님이 `🎬 영상 올리기` 로
+  올린 영상만 보입니다.
+
+## 쓰는 법 (목사님 수첩과 같습니다)
+- **입장 화면**: `📝 처음 왔어요 · 내 이름 등록하기` / `🙋 이미 등록했어요 · 내 수첩 열기` /
+  `👨‍🏫 선생님`(비밀번호 `0389`)
+- 반은 A·B·C 세 개, 반마다 20자리. 반별 수업 일정·시범 연주 영상·PDF/사진 자료·학생 질문/답변·
+  평가 도장·월말 포도송이까지 그대로 있습니다.
+- 선생님 화면의 학생 카드: `전화 …` → `평가 도장 찍기` → `반 옮기기`·`내보내기`.
+
+## 빌드·배포
+    ./assemble.sh     # build/ 조각(head.part·extra.css·body.html·app1~4.js·stamp.js) → index.html
+    ./deploy.sh       # jesusbonkor/Baek-practice main 브랜치로 push + Pages 확인
+
+수정은 `build/` 조각 파일에서 하고 `assemble.sh` 로 합친 뒤 push 합니다.
+
+## 검수
+    LD_LIBRARY_PATH=/workspace/.chromium-libs/root/usr/lib/x86_64-linux-gnu python3 test-baek.py       # 목 Supabase, 32항목
+    LD_LIBRARY_PATH=/workspace/.chromium-libs/root/usr/lib/x86_64-linux-gnu python3 smoke-live-readonly.py  # 배포판 GET 전용
+
+`mock_supabase.py` 는 브라우저 안에서만 도는 가짜 저장소입니다. 운영 DB는 건드리지 않습니다.
+
+## 홈 화면에 추가 (앱처럼 열기)
+`manifest.json` — 이름 `악기 연습 수첩`, `start_url`·`scope` `/Baek-practice/`, `display: standalone`,
+아이콘 3종(`icon-192.png`·`icon-512.png`·`apple-touch-icon.png`). Service Worker 는 넣지 않습니다.
