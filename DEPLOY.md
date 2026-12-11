@@ -74,3 +74,12 @@
 - 검수(모두 목 Supabase): **`test-entry-pin.py` 신설 125/125**(기본값·저장값·거부·기억·반 전환·등록 게이트·선생님 무질문·설정 저장·번호 변경 뒤 자동 입장 차단·`baek:` 접두어·목사님 키 `c:*` 0건·320/360 × 글꼴 125% 잘림 0), `test-baek.py` **32/32**, `test-baek-extra.py` **22/22**.
 - 배포판 **읽기 전용 스모크 19/19**(`smoke-live-readonly.py`, GET 외 차단): 반 입장 번호 창·선생님 설정 창 A·B·C 세 반 번호 표시, 가로 넘침 0, JS 오류 0, **kv_store 쓰기 요청 0건**(읽기 6건).
 - 스크린샷: `shots/baek-entry-pin-360.png`(학생 4자리 창), `shots/baek-teacher-entry-pins-360.png`·`-390.png`, `shots/baek-live-03-entry-pin-360.png`·`baek-live-04-teacher-entry-pins-360.png`(배포판).
+
+- 13차 배포: 2026-12-11 20:5x KST · `9dd8993` "반 10개(A~J)까지 늘리기·반 이름 짓기·입장 번호 창에서 반 고르기 (백승국 님 사본)"
+  - index.html **271,276 B**, md5 `497c69c4b8c66ad90ca37e60433838ef` (로컬 = 배포판, `curl` 일치 · HTTP 200 · Pages `built`)
+  - 목사님 수첩과 같은 기능을 `baek:` 이름 공간으로: `baek:classes:list`, `baek:c:{반}:name`, `baek:c:{반}:entry:pin`(기본값 A 1111 … I 9999 · J 0000). 기존 `baek:c:A:*`(백승국 선생님이 직접 등록해 쓰신 기록)는 그대로.
+  - 입장 번호 창의 반 고르기 · 선생님 🏷 반 관리(반 10개·이름 짓기·빈 반 정리) · 4~10개 반에서 320/360px 잘림·넘침 0.
+  - 검수(모두 목 Supabase): `test-classes.py` 신설 **165/165**, `test-entry-pin.py` **125/125**, `test-baek.py` **32/32**, `test-baek-extra.py` **22/22**.
+  - 배포판 **읽기 전용 스모크 19/19**(빈 수첩 강요 문항은 '명단 또는 빈 자리 안내'로 완화 — 백승국 선생님이 직접 학생을 등록해 쓰실 수 있으므로) + **`shots-live-classes.py` 39/39**(쓰기 0건).
+  - 스크린샷: `build/shots-classes/baek-entry-class-390.png`·`-360.png`, `baek-classmgr-390.png`·`-360.png`·`-320.png`.
+  - **안전장치**: 운영 kv_store에 쓰는 시험은 `ALLOW_LIVE=1` 없이는 실행 거부.

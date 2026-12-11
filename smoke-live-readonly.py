@@ -80,8 +80,10 @@ with sync_playwright() as p:
         pg.locator('#classBar .cls-chip').count())
     chk('앱 안 부제 「백승국 선생님 반」', '백승국 선생님 반' in pg.locator('.sheet .eyebrow').first.inner_text(),
         pg.locator('.sheet .eyebrow').first.inner_text())
-    chk('등록된 학생 없음(빈 수첩)', '미등록 빈 자리 20개' in pg.locator('body').inner_text(),
-        [t for t in pg.locator('body').inner_text().split('\n') if '빈 자리' in t][:2])
+    # 백승국 선생님이 직접 학생을 등록해 쓰실 수 있으므로 '빈 수첩'을 강요하지 않는다
+    _body = pg.locator('body').inner_text()
+    chk('명단 또는 빈 자리 안내가 보임', ('빈 자리' in _body) or bool(pg.locator('#roster .card').count()),
+        [t for t in _body.split('\n') if '빈 자리' in t][:2])
     chk('시범 연주 기본 영상 없음 안내', '시범 연주 영상이 올라오지 않았어요' in pg.locator('body').inner_text())
     chk('세로 360px 가로 넘침 없음(선생님)',
         pg.evaluate('document.documentElement.scrollWidth - document.documentElement.clientWidth') <= 0,
