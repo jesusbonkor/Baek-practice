@@ -92,3 +92,13 @@
   - index.html **273,676 B**, md5 `80254b603b6d44c65d3941debdbf722d`
   - headless 실측(목 Supabase): `shots-demo-fit.py` **72/72**(210·280·320·360·390 × 글자 1.0·1.45배 — 칩 한 줄·밑줄 없음, 카드 ≤64px, 제목·부제 1~2줄, 넘침 0, 펼침에서 제목/영상 단추 화면 안). 기존: `test-baek.py` 32/32, `test-baek-extra.py` 22/22, `test-classes.py` 165/165, `test-entry-pin.py` 125/125.
   - 스크린샷: `build/shots-demo/`.
+
+- 15차 배포: 2026-12-12 12:1x KST · "목사님 수첩과 같은 수정(내보내기 확인 창 · 210px 요일 도장/오늘 연습/녹음 줄/주간 머리말 · 올린 영상 자동 펼침)"
+  - index.html **285,596 B**, md5 `a436731bc5f99c724c32a6da50aec6f9` (로컬 = 배포판, `curl` 일치 · HTTP 200)
+  - 코드는 목사님 수첩(`Guitar-practice`)과 같고 이름 공간만 `baek:` 그대로다. 백승국 선생님 수첩은 기본 영상이 없어(`DEMO_DEFAULT_CLS = ''`) 올린 영상만 펼쳐진다.
+  - **① 내보내기**: `정말요?`+토스트 → `#expModal` 확인 창(`○○ 학생` · `반 명단에서 내보낼까요?` · `연습 기록도 함께 지워집니다. 되돌릴 수는 없어요.` + `[취소]`·`[내보내기]`).
+  - **② 요일 도장(월~일)**: `.ring` 을 `width:min(36px,calc(100% - 3px))`·`aspect-ratio:1/1` 로, `.stampbtn` 에 `min-width:0;overflow:hidden` — 210px 에서 18px 로 줄어 겹침·넘침 0.
+  - **③ 올린 영상 자동 펼침**: 그 반에 올린 영상이 있으면 처음/반 전환 때 플레이어가 펼쳐진 채로 보인다(자동 재생 없음, 직접 접으면 그 반에 머무는 동안 유지).
+  - **④⑤⑥⑦ 210px 컴팩트**: 주간 날짜 `12.7 ~ 12.13`·반 줄 `일정수정/입장번호/반관리` 3칸 한 줄(높이 643→154px @글자1.9배), 오늘 연습 1·2·3번 가로 한 줄, 녹음 안내 한 줄, 제목·카드 단추 축소.
+  - 검수(모두 **목 Supabase**): `test-export-confirm.py` 신설 **260/260**, `test-baek.py` **33/33**, `test-baek-extra.py` 22/22, `test-classes.py` 165/165, `test-entry-pin.py` 125/125, `shots-demo-fit.py` **80/80**.
+  - 스크린샷: `build/shots-narrow/`(210·360 확인 창·카드·학생 화면), `build/shots-demo/`.

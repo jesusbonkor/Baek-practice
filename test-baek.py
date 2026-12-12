@@ -192,9 +192,12 @@ with sync_playwright() as pw:
     cc = pg.locator('.card[data-i="0"]')
     ex = cc.locator('.phone-reset')
     ex.click()
-    pg.wait_for_timeout(300)
-    ex.click()
-    pg.wait_for_timeout(1500)
+    pg.wait_for_selector('#expModal:not([hidden])', timeout=8000)
+    pg.wait_for_timeout(200)
+    chk('내보내기 확인 창(취소·내보내기)',
+        pg.inner_text('#expCancel') == '취소' and pg.inner_text('#expOk') == '내보내기')
+    pg.click('#expOk')
+    pg.wait_for_timeout(1600)
     chk('내보내기 → baek:c:C:stu:0:name 삭제', kv.value('baek:c:C:stu:0:name') is None,
         kv.value('baek:c:C:stu:0:name'))
 
