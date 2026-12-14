@@ -134,3 +134,11 @@
   - 검수(모두 목 Supabase — 운영 kv_store 무변경): `test-week-reset.py` **91/91**(월·목·금요일 반 주간 + 수 23:50→목 00:05·목 23:50→금 00:05 자동 전환 + 12/14 이름 키 호환 + 일정 수정 후 재계산), `test-baek.py` **33/33**, `test-baek-extra.py` **22/22**, `test-classes.py` **165/165**(REPO=baek), `test-entry-pin.py` **125/125**, `test-export-confirm.py` **260/260**.
   - 배포 확인(읽기 전용, 쓰기 요청 0건·JS 오류 0): `smoke-live-readonly.py` **19/19**, 신설 **`smoke-live-week.py` 14/14** — 아직 `baek:c:{반}:sched` 가 없어 A·B·C 모두 월~일(12/14~12/20)로 보이고(학생이 없어 카드는 머리말만 확인), JS 오류 0. 실물: `build/shots-week/live-week-{A,B,C}.png`.
   - 운영 DB 변경 0건(이 사본은 `baek:` 키만 읽고 쓴다. 이번 배포에서 DB에 쓴 것은 목사님 수첩 쪽 `c:B:sched` 1건뿐).
+
+- 20차 배포: 2026-12-15 05:0x KST · 커밋 `f29bc25` "녹음 음질: 악기 원음을 그대로 담는다 — 통화용 가공 끄기 · 96kbps · 1MB 한도 (목사님 수첩과 같은 패치)"
+  - index.html **308,680 B**, md5 `05783e1faa9ebff5c0720b9ab80e1163` (로컬 = 배포판 `/`·`/index.html`, `curl` + md5 일치 · HTTP 200 · Pages `built`)
+  - 목사님 수첩(`Guitar-practice`) 20차(`1c98547`)와 **같은 세 줄** — 저장소 키 접두사 `baek:` 만 다르다.
+  - **① 마이크 원음**: `getUserMedia` 를 `{audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}}` 로 바꿔 통화용 가공(에코 제거·소음 억제·자동 음량)을 끈다. 제약을 거절하는 브라우저(`OverconstrainedError`·`TypeError`·`NotSupportedError`)는 `{audio:true}` 로 한 번 더 시도하고, 권한 거부(`NotAllowedError`)는 다시 묻지 않고 파일 고르기 안내로 간다.
+  - **② 비트레이트** `audioBitsPerSecond` 32000 → **96000** · **③ 한도** `MAX_BYTES` 500KB → **1MB**(`MAX_LABEL '1MB'`).
+  - 검수(목 Supabase — 운영 `baek:`/`c:` 키 무변경): 신설 **`test-rec-audio.py` 37/37**(REPO=baek) — 제약 3종 false · 96000 · 900KB 저장/1.1MB 차단 · 제약 거절 재시도 · 권한 거부 1회 · 실제 가짜 마이크 4.1초 43,242 B ≈ 85kbps, 트랙 설정 3종 false. 기존 `test-week-reset.py` **91/91**(REPO=baek).
+  - 배포 확인(읽기 전용, 쓰기 요청 0건·JS 오류 0): 신설 `smoke-live-rec.py` **11/11** — A반 1명 카드 · 실제 마이크 제약 3종 false · 레코더 96000. 실물 `build/shots-rec/live-rec-baek.png`.
