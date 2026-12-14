@@ -27,6 +27,8 @@ os.makedirs(SHOTS, exist_ok=True)
 
 KST = datetime.timezone(datetime.timedelta(hours=9))
 today = datetime.datetime.now(KST).date().isoformat()
+# 2026-12-14부터 질문·답변은 그 주의 월요일 날짜를 붙인 주간 키에 저장된다
+week = (datetime.datetime.now(KST).date() - datetime.timedelta(days=datetime.datetime.now(KST).date().weekday())).isoformat()
 
 res = []
 
@@ -128,7 +130,8 @@ with sync_playwright() as pw:
     me.locator('#qaIn2').fill('코드 전환이 잘 안 돼요. 어떻게 연습하면 좋을까요?')
     me.locator('button', has_text='질문 보내기').click()
     pg.wait_for_timeout(900)
-    chk('학생 질문 저장', '코드 전환' in (kv.value('baek:c:A:stu:2:q') or ''), kv.value('baek:c:A:stu:2:q'))
+    chk('학생 질문 저장', '코드 전환' in (kv.value('baek:c:A:stu:2:q:%s' % week) or ''),
+        kv.value('baek:c:A:stu:2:q:%s' % week))
     chk('localStorage 키도 baek_ 로 분리',
         pg.evaluate("() => Object.keys(localStorage).filter(k => k.indexOf('guitar_') === 0).length") == 0,
         pg.evaluate('() => Object.keys(localStorage)'))
@@ -150,7 +153,8 @@ with sync_playwright() as pw:
     c2.locator('#qaAnsIn2').fill('메트로놈 60에 맞춰 한 마디씩 천천히 바꿔 보세요.')
     c2.locator('#qaAnsSave2').click()
     pg.wait_for_timeout(900)
-    chk('선생님 답변 저장', '메트로놈' in (kv.value('baek:c:A:stu:2:a') or ''), kv.value('baek:c:A:stu:2:a'))
+    chk('선생님 답변 저장', '메트로놈' in (kv.value('baek:c:A:stu:2:a:%s' % week) or ''),
+        kv.value('baek:c:A:stu:2:a:%s' % week))
 
     c2.locator('.eval-btn').click()
     pg.wait_for_timeout(500)
