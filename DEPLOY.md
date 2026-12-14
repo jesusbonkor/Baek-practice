@@ -126,3 +126,11 @@
   - 검수(모두 목 Supabase — 운영 kv_store 무변경): 신설 `test-week-reset.py` **50/50**, `test-baek.py` **33/33**, `test-baek-extra.py` **22/22**, `test-classes.py` **165/165**(REPO=baek), `test-entry-pin.py` **125/125**, `test-export-confirm.py` **260/260**, `test-youtube-embed.py` **221/221**(210×460)·**221/221**(360×740).
     - `test-sheets-210.py`(REPO=baek)는 **이번 수정 이전 커밋(`ccccd55`)의 index.html 로도 똑같이 실패**한다(학생 화면에서 `#weekSchedBtn` 이 숨겨져 있음 — 시험지가 목사님 수첩 판과 달라 생긴 예전 문제). 이번 배포와 무관해 그대로 두었다.
   - 배포 확인(읽기 전용, 쓰기 요청 0건·JS 오류 0): 이번 주(12/14~20) 화면이 `도장 0 · 녹음 없음` 으로 깨끗하고, ‹ 지난주(12/7~13) 로 가면 백승국 님 질문(`ai가 음악을 너무 잘 만들어요`)이 그대로 보인다.
+
+- 19차 배포: 2026-12-15 00:2x KST · "반별 수업 요일 기준 주간 (목사님 수첩과 같은 패치)"
+  - index.html **308,064 B**, md5 `3c477fbbb5b9a3a2ec344e002e9962f5` (로컬 = 배포판, `curl` + `cmp` 일치 · HTTP 200 · 커밋 `14e5deb`)
+  - 목사님 수첩 19차(`11672ee`)와 **같은 코드** — 저장소 키 접두사 `baek:` 만 다르다(`baek:c:{반}:sched` 의 `days[0]`).
+  - ① 한 주는 그 반의 첫 수업 요일 0시에 시작(`classStartDow`·`weekStartOf`·`baseWeekStart`). 수업 일정이 없으면 지금까지처럼 월요일 기준이다. ② 반 전환·일정 수정 직후, 그리고 자정을 넘겨 수업 요일이 되면 화면이 스스로 새 주로 넘어간다. ③ 요일 칸 글자는 날짜에서 계산한다(반마다 주 시작 요일이 달라도 맞게). ④ 주 시작 키를 먼저, 없으면 그 주의 다른 날짜 키도 읽어 직전 배포(월요일 기준)가 저장한 기록을 놓치지 않는다. ⑤ 옛 무날짜 질문·답변·과제는 2026-12-07~13 과 겹치는 주에서만 보인다.
+  - 검수(모두 목 Supabase — 운영 kv_store 무변경): `test-week-reset.py` **91/91**(월·목·금요일 반 주간 + 수 23:50→목 00:05·목 23:50→금 00:05 자동 전환 + 12/14 이름 키 호환 + 일정 수정 후 재계산), `test-baek.py` **33/33**, `test-baek-extra.py` **22/22**, `test-classes.py` **165/165**(REPO=baek), `test-entry-pin.py` **125/125**, `test-export-confirm.py` **260/260**.
+  - 배포 확인(읽기 전용, 쓰기 요청 0건·JS 오류 0): `smoke-live-readonly.py` **19/19**, 신설 **`smoke-live-week.py` 14/14** — 아직 `baek:c:{반}:sched` 가 없어 A·B·C 모두 월~일(12/14~12/20)로 보이고(학생이 없어 카드는 머리말만 확인), JS 오류 0. 실물: `build/shots-week/live-week-{A,B,C}.png`.
+  - 운영 DB 변경 0건(이 사본은 `baek:` 키만 읽고 쓴다. 이번 배포에서 DB에 쓴 것은 목사님 수첩 쪽 `c:B:sched` 1건뿐).
