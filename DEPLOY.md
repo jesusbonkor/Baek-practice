@@ -117,3 +117,12 @@
   - `c:{반}:demo:url` 이 유튜브 주소면 「↗ 제목」 글자 링크 대신 제목 + 16:9 플레이어(`youtube.com/embed/ID?rel=0&playsinline=1[&start=초]`) + 작은 「↗ 제목 · 유튜브에서 열기」 보조 링크를 시범 연주 칸 안에 그린다. `youtu.be`·`watch?v=`·`shorts`·`embed`·`live`·`m.youtube` 와 `t=`·`start=` 시작 시간까지 읽는다. 유튜브가 아닌 링크는 예전 그대로.
   - 검수(모두 목 Supabase — 운영 kv_store 무변경): 신설 `test-youtube-embed.py` **221/221**(210×460 ×1.0·1.45)·**221/221**(360×740 ×1.0·1.45), `test-baek.py` 33/33, `test-baek-extra.py` 22/22, `test-sheets-210.py` 48/48(REPO=baek).
   - 배포 확인(읽기 전용, 쓰기 0건): `smoke-live-youtube.py` **3/3** — A·B·C 어느 반에도 아직 시범 연주 링크가 없어 화면 변화 없음(링크를 넣으면 그때부터 플레이어로 보인다), 210×460 가로 넘침 0. 실물: `/workspace/work/browser/live-baek-youtube-210x460.png`.
+
+- 18차 배포: 2026-12-14 21:4x KST · "주간 초기화 — 한 주가 지나면 도장·녹음·질문·답변·평가가 새로 시작된다 (목사님 수첩과 같은 패치)"
+  - index.html **301,919 B**, md5 `46c5353861a7e5d95eb11639d4cc3aba` (로컬 = 배포판, `curl` 일치 · HTTP 200 · 커밋 `1152305`)
+  - 목사님 수첩(`Guitar-practice`) 18차(`b3dbadb`)와 **같은 코드** — 저장소 키 접두사 `baek:` 만 다르다(`baek:c:{반}:audio:{i}:{월요일}`·`baek:c:{반}:stu:{i}:q:{월요일}`).
+  - ① `refreshTodayIfNeeded()`/`refreshWeekIfNeeded()` — 화면이 다시 보일 때(`visibilitychange`·`focus`·`pageshow`)·15초 폴링·30초 확인에서 지금 날짜를 보고, 주가 바뀌면 새 월요일로 넘겨 이번 주를 새로 시작한다.
+  - ② 녹음은 주간 키에 저장하고, 옛 무날짜 키는 `ameta.time` 의 날짜가 보고 있는 주에 들어 있을 때만 보여 준다. ③ 질문·답변은 주간 키, 옛 무날짜 질문·답변·과제는 첫 주(2026-12-07) 화면에서만. ④ 반 옮기기·내보내기가 주간 키까지 함께 옮기고 지운다.
+  - 검수(모두 목 Supabase — 운영 kv_store 무변경): 신설 `test-week-reset.py` **50/50**, `test-baek.py` **33/33**, `test-baek-extra.py` **22/22**, `test-classes.py` **165/165**(REPO=baek), `test-entry-pin.py` **125/125**, `test-export-confirm.py` **260/260**, `test-youtube-embed.py` **221/221**(210×460)·**221/221**(360×740).
+    - `test-sheets-210.py`(REPO=baek)는 **이번 수정 이전 커밋(`ccccd55`)의 index.html 로도 똑같이 실패**한다(학생 화면에서 `#weekSchedBtn` 이 숨겨져 있음 — 시험지가 목사님 수첩 판과 달라 생긴 예전 문제). 이번 배포와 무관해 그대로 두었다.
+  - 배포 확인(읽기 전용, 쓰기 요청 0건·JS 오류 0): 이번 주(12/14~20) 화면이 `도장 0 · 녹음 없음` 으로 깨끗하고, ‹ 지난주(12/7~13) 로 가면 백승국 님 질문(`ai가 음악을 너무 잘 만들어요`)이 그대로 보인다.
