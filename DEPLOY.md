@@ -140,5 +140,5 @@
   - 목사님 수첩(`Guitar-practice`) 20차(`1c98547`)와 **같은 세 줄** — 저장소 키 접두사 `baek:` 만 다르다.
   - **① 마이크 원음**: `getUserMedia` 를 `{audio:{echoCancellation:false, noiseSuppression:false, autoGainControl:false}}` 로 바꿔 통화용 가공(에코 제거·소음 억제·자동 음량)을 끈다. 제약을 거절하는 브라우저(`OverconstrainedError`·`TypeError`·`NotSupportedError`)는 `{audio:true}` 로 한 번 더 시도하고, 권한 거부(`NotAllowedError`)는 다시 묻지 않고 파일 고르기 안내로 간다.
   - **② 비트레이트** `audioBitsPerSecond` 32000 → **96000** · **③ 한도** `MAX_BYTES` 500KB → **1MB**(`MAX_LABEL '1MB'`).
-  - 검수(목 Supabase — 운영 `baek:`/`c:` 키 무변경): 신설 **`test-rec-audio.py` 37/37**(REPO=baek) — 제약 3종 false · 96000 · 900KB 저장/1.1MB 차단 · 제약 거절 재시도 · 권한 거부 1회 · 실제 가짜 마이크 4.1초 43,242 B ≈ 85kbps, 트랙 설정 3종 false. 기존 `test-week-reset.py` **91/91**(REPO=baek).
+  - 검수(목 Supabase — 운영 `baek:`/`c:` 키 무변경): 신설 **`test-rec-audio.py` 40/40**(REPO=baek, `SLOW=1`) — 제약 3종 false · 96000 · 900KB 저장/1.1MB 차단 · 제약 거절 재시도 · 권한 거부 1회 · 실제 가짜 마이크 4.1초 43,242 B ≈ 85kbps, 트랙 설정 3종 false · **45초 자동 정지 녹음 538,897 B = 526KB ≈ 96kbps**(옛 500KB 한도였다면 버려졌을 크기). 기존 `test-week-reset.py` **91/91**(REPO=baek).
   - 배포 확인(읽기 전용, 쓰기 요청 0건·JS 오류 0): 신설 `smoke-live-rec.py` **11/11** — A반 1명 카드 · 실제 마이크 제약 3종 false · 레코더 96000. 실물 `build/shots-rec/live-rec-baek.png`.
