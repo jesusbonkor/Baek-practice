@@ -153,3 +153,10 @@
   - 기존 검수(목) 재통과: `test-week-reset.py` 91/91 · `test-entry-pin.py` 124/124 · `test-classes.py` 165/165 · `test-export-confirm.py` 260/260 · `test-sched.py` 72/72 · `test-narrow.py` 1290/1290 · `test-ko-wrap.py` 347/347 · `test-sheets-210.py` 48/48 · `test-vertical-names.py` 127/127 · `test-youtube-embed.py` 205/205 PASS·FAIL 0(외부 유튜브 iframe 로딩이 느려 280초에 끊김 — 이번 수정과 무관한 화면).
   - 배포 확인(읽기 전용, 쓰기 요청 0건·JS 오류 0): `smoke-live-rec.py` **13/13** — 배포판 HTML 에 exact 제약·`rec-dry`·고역통과·96000·1MB, 실제 마이크 제약·Web Audio 모노 48000Hz 스트림·레코더 96000·운영 DB 쓰기 0. 실물 `build/shots-rec/live-rec-baek.png`.
   - 새로 하는 녹음부터 적용된다. 이미 저장된 녹음은 그대로 두었다(운영 DB 무변경). `build/app3.js` 조각에도 같은 수정을 넣어 두었다(조립본은 여전히 `index.html` 과 달라 배포에는 쓰지 않음).
+
+- 22차 배포: 2026-12-19 09:xx KST · "전송량 절감 — 시범 연주 영상은 누를 때만 받는다 · 한 주일 지난 녹음은 자동 정리 (목사님 수첩과 같은 패치)"
+  - index.html **324,980 B**, md5 `92e76fad249cbc52a4010857f8700a77` (로컬 = 배포판 — 배포 뒤 curl·md5 로 확인)
+  - 목사님 수첩(`Guitar-practice`) 22차와 같은 수정을 이 사본에도 넣었다. Supabase 조직 `jesusbon` 의 Cached Egress 5.5GB 초과 원인은 올린 시범 연주 영상을 앱을 열 때마다 통째로 내려받던 것이었고(이 사본은 아직 올린 영상이 없지만 같은 코드), 이제 `<video>` 를 영상 주소마다 하나만 두고 **재생 단추를 누를 때만** `src` 를 걸어 내려받는다. 화면을 다시 그려도 같은 요소를 다시 넣기만 해 재생이 끊기지 않고 영상을 또 받지 않는다.
+  - **한 주일 지난 녹음 자동 정리**: 선생님 화면(`PIN 0389`)을 열 때 그 반의 이번 주(수업 요일 0시 기준)가 아닌 녹음만 지운다. 이번 주 녹음·도장·연습 횟수·질문·답변·평가·월말 포도알·학생 명단·일정·시범 연주는 그대로. 키 접두어는 `baek:` 그대로다.
+  - 검수(모두 목 Supabase): 신설 `test-egress.py` **24/24**(영상 0 B → 누르면 1회 · 녹음 본문 0건 → 재생 시 1건 · 지난 주 녹음만 삭제) · `test-week-reset.py` **91/91** · `test-baek.py` **33/33** · `test-classes.py` **165/165** · `test-rec-audio.py` **54/54**.
+  - 이 사본의 운영 데이터(`baek:c:A:…`)는 녹음이 없어 지운 것이 없다.
